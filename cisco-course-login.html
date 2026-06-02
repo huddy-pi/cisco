@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cisco Course Login</title>
+  <style>
+    :root {
+      --cisco-blue: #005073;
+      --cisco-cyan: #0096d6;
+      --ink: #18212f;
+      --muted: #667085;
+      --line: #d9e2ec;
+      --surface: #ffffff;
+      --page: #f4f7fb;
+      --success: #067647;
+      --danger: #b42318;
+      --shadow: 0 24px 70px rgba(16, 24, 40, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(0, 80, 115, 0.92), rgba(0, 150, 214, 0.82)),
+        url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80") center/cover;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .shell {
+      width: min(100%, 980px);
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 620px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .course-panel {
+      position: relative;
+      padding: 48px;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(0, 45, 65, 0.82), rgba(0, 70, 100, 0.78)),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80") center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .course-title {
+      max-width: 510px;
+    }
+
+    .course-title h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .course-title p {
+      margin: 0;
+      max-width: 440px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .course-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .metric {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .metric span {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .login-panel {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--surface);
+    }
+
+    .login-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      letter-spacing: 0;
+    }
+
+    .login-panel .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #344054;
+    }
+
+    input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 14px;
+      font-size: 1rem;
+      outline: none;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    input:focus {
+      border-color: var(--cisco-cyan);
+      box-shadow: 0 0 0 4px rgba(0, 150, 214, 0.14);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .password-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .password-row label {
+      margin: 0;
+    }
+
+    .link-button {
+      border: 0;
+      background: transparent;
+      color: var(--cisco-blue);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap input {
+      padding-right: 78px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--cisco-blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-button {
+      width: 100%;
+      height: 50px;
+      border: 0;
+      border-radius: 6px;
+      margin-top: 6px;
+      background: var(--cisco-blue);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, background 160ms ease;
+    }
+
+    .primary-button:hover {
+      background: #006995;
+    }
+
+    .primary-button:active {
+      transform: translateY(1px);
+    }
+
+    .secondary-button {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-top: 12px;
+      background: #ffffff;
+      color: var(--cisco-blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notice {
+      min-height: 24px;
+      margin: 14px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .notice.success {
+      color: var(--success);
+    }
+
+    .notice.error {
+      color: var(--danger);
+    }
+
+    .setup-panel {
+      display: none;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .setup-panel.open {
+      display: block;
+    }
+
+    .setup-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .setup-panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .portal {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .portal.active {
+      display: block;
+    }
+
+    .portal h2 {
+      color: var(--cisco-blue);
+    }
+
+    .portal p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .anniversary-page {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      overflow: auto;
+      padding: 28px;
+      background: url("flower-1.png") center/cover;
+    }
+
+    .anniversary-page.active {
+      display: grid;
+    }
+
+    .anniversary-stage {
+      width: min(100%, 760px);
+      min-height: min(820px, calc(100vh - 56px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      text-align: center;
+    }
+
+    .love-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      background:
+        linear-gradient(35deg, transparent 0 44%, rgba(184, 12, 38, 0.18) 45% 48%, transparent 49%),
+        linear-gradient(-35deg, transparent 0 44%, rgba(184, 12, 38, 0.14) 45% 48%, transparent 49%);
+      background-size: 170px 170px;
+      mix-blend-mode: multiply;
+    }
+
+    .love-pattern::before,
+    .love-pattern::after {
+      position: absolute;
+      color: rgba(186, 15, 43, 0.82);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      transform: rotate(-12deg);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .love-pattern::before {
+      content: "love you!   \2665   you love.   \2665   love you!";
+      top: 12%;
+      left: -4%;
+      font-size: clamp(1.8rem, 6vw, 4.2rem);
+      word-spacing: 34px;
+    }
+
+    .love-pattern::after {
+      content: "\2665   love   \2665   forever   \2665";
+      right: -5%;
+      bottom: 10%;
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      word-spacing: 26px;
+    }
+
+    .cloth-note {
+      position: relative;
+      width: min(100%, 560px);
+      padding: 28px 34px;
+      background: #fffaf1;
+      color: #3d251d;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 18px 45px rgba(50, 10, 3, 0.22),
+        inset 0 0 18px rgba(154, 112, 70, 0.13);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 4vw, 2.2rem);
+      line-height: 1.32;
+    }
+
+    .cloth-note::before {
+      content: "";
+      position: absolute;
+      inset: -13px;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 10px 10px, transparent 8px, #fffaf1 9px) 0 0 / 22px 22px,
+        linear-gradient(#fffaf1, #fffaf1);
+      filter: drop-shadow(0 10px 18px rgba(50, 10, 3, 0.12));
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: min(92vw, 430px);
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .open-envelope {
+      position: relative;
+      width: min(100%, 430px);
+      height: auto;
+      filter: drop-shadow(0 24px 24px rgba(120, 19, 38, 0.25));
+    }
+
+    .open-envelope img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .paper-card {
+      position: absolute;
+      left: 17%;
+      top: 10%;
+      z-index: 2;
+      width: 66%;
+      min-height: 36%;
+      padding: 18px 16px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: 0;
+      color: #9d1226;
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", Georgia, serif;
+      font-size: clamp(1.45rem, 4.6vw, 2.28rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72), 0 6px 18px rgba(143, 26, 45, 0.2);
+    }
+
+    .anniversary-next {
+      min-width: 156px;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 0 34px;
+      background: linear-gradient(135deg, #fff8fb, #ffd1df 52%, #f08aa5);
+      color: #8c132b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(135, 18, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .anniversary-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px rgba(135, 18, 42, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    }
+
+    .pink-page {
+      position: fixed;
+      inset: 0;
+      display: none;
+      overflow: auto;
+      padding: 28px;
+      background: url("third-page-info.png") center/cover;
+      color: #8c132b;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .pink-page.active {
+      display: block;
+    }
+
+    .letter-page-content {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .love-letter-heading {
+      margin: 0;
+      width: min(100%, 680px);
+      padding: 24px 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 209, 223, 0.9);
+      border-radius: 8px;
+      color: #9d1226;
+      font-size: clamp(1.55rem, 4.8vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      box-shadow: 0 18px 42px rgba(132, 22, 45, 0.22), inset 0 0 20px rgba(255, 209, 223, 0.45);
+    }
+
+    .letter-sheet {
+      width: min(100%, 560px);
+      min-height: 760px;
+      padding: 70px 58px 54px;
+      background: url("the-letter.png") center/100% 100% no-repeat;
+      color: #1f335d;
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Bradley Hand ITC", Georgia, serif;
+      font-size: clamp(1.02rem, 2.45vw, 1.22rem);
+      font-weight: 500;
+      line-height: 1.48;
+      text-align: left;
+      border-radius: 8px;
+      box-shadow: 0 20px 46px rgba(120, 42, 12, 0.28);
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.74),
+        1px 1px 0 rgba(31, 51, 93, 0.12),
+        0 3px 5px rgba(31, 51, 93, 0.12);
+    }
+
+    .letter-sheet p {
+      margin: 0 0 0.75rem;
+    }
+
+    .letter-sheet p:last-child {
+      margin-bottom: 0;
+    }
+
+    .flower-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      pointer-events: none;
+      overflow: hidden;
+      background: rgba(255, 214, 227, 0);
+    }
+
+    .flower-transition.active {
+      display: block;
+      animation: blushWash 1700ms ease-in-out forwards;
+    }
+
+    .transition-flower {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--size);
+      height: var(--size);
+      transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+      animation: flowerGather 1700ms cubic-bezier(0.18, 0.82, 0.22, 1) forwards;
+      animation-delay: var(--delay);
+    }
+
+    .transition-flower::before,
+    .transition-flower::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--petal);
+      border-radius: 50% 50% 46% 46%;
+      box-shadow:
+        calc(var(--size) * 0.34) 0 0 var(--petal),
+        calc(var(--size) * -0.34) 0 0 var(--petal),
+        0 calc(var(--size) * 0.34) 0 var(--petal),
+        0 calc(var(--size) * -0.34) 0 var(--petal);
+    }
+
+    .transition-flower::after {
+      inset: 31%;
+      background: #ffe8a9;
+      border-radius: 50%;
+      box-shadow: none;
+    }
+
+    @keyframes blushWash {
+      0% { background: rgba(255, 214, 227, 0); }
+      42% { background: rgba(255, 214, 227, 0.74); }
+      100% { background: rgba(255, 214, 227, 0); }
+    }
+
+    @keyframes flowerGather {
+      0% {
+        transform: translate(var(--start-x), var(--start-y)) scale(0.72) rotate(-24deg);
+        opacity: 0;
+      }
+      38% {
+        transform: translate(-50%, -50%) scale(1.14) rotate(16deg);
+        opacity: 1;
+      }
+      62% {
+        transform: translate(-50%, -50%) scale(1.25) rotate(34deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--end-x), var(--end-y)) scale(0.68) rotate(88deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 18px;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .course-panel {
+        min-height: 360px;
+        padding: 34px;
+      }
+
+      .course-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .login-panel {
+        padding: 34px 24px;
+      }
+
+      .anniversary-page {
+        padding: 20px;
+      }
+
+      .anniversary-stage {
+        min-height: calc(100vh - 40px);
+        gap: 28px;
+      }
+
+      .cloth-note {
+        padding: 24px 22px;
+      }
+
+      .envelope-scene {
+        min-height: 390px;
+      }
+
+      .open-envelope {
+        transform: scale(0.86);
+      }
+
+      .anniversary-next {
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" aria-label="Cisco course login">
+    <section class="course-panel">
+      <div class="brand">Cisco Professional Learning Portal</div>
+      <div class="course-title">
+        <h1>Cisco Course Access</h1>
+        <p>Secure entry for enrolled learners, instructors, and authorized course participants.</p>
+        <div class="course-meta" aria-label="Course highlights">
+          <div class="metric">
+            <strong>CCNA</strong>
+            <span>Networking foundation</span>
+          </div>
+          <div class="metric">
+            <strong>Secure</strong>
+            <span>Restricted learner access</span>
+          </div>
+          <div class="metric">
+            <strong>Formal</strong>
+            <span>Professional course portal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <form id="loginForm" autocomplete="on">
+        <h2>Account Sign In</h2>
+        <p class="intro">Enter the approved username and password to continue to the Cisco course page.</p>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <div class="password-row">
+            <label for="password">Password</label>
+            <button class="link-button" id="forgotPassword" type="button">Forgot password?</button>
+          </div>
+          <div class="password-input-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button class="toggle-password" id="togglePassword" type="button">Show</button>
+          </div>
+        </div>
+
+        <button class="primary-button" type="submit">Next</button>
+        <button class="secondary-button" id="openSetup" type="button">Set Allowed Username and Password</button>
+        <p class="notice" id="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="setup-panel" id="setupPanel">
+        <h3>Credential Setup</h3>
+        <p>Set the username and password that are allowed to enter this page on this browser.</p>
+        <div class="field">
+          <label for="newUsername">Allowed Username</label>
+          <input id="newUsername" type="text" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="newPassword">Allowed Password</label>
+          <input id="newPassword" type="password" autocomplete="new-password" />
+        </div>
+        <button class="primary-button" id="saveCredentials" type="button">Save Credentials</button>
+      </div>
+
+      <div class="portal" id="portal">
+        <h2>Access Granted</h2>
+        <p>Welcome to the Cisco Course Portal. You may now continue to course materials, labs, and learning resources.</p>
+        <button class="secondary-button" id="signOut" type="button">Sign Out</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="anniversary-page" id="anniversaryPage" aria-label="Anniversary surprise">
+    <div class="anniversary-stage" id="anniversaryStage">
+      <div class="cloth-note">I Havee an suprise for youuu !</div>
+      <div class="envelope-scene">
+        <div class="open-envelope" aria-label="Open anniversary envelope">
+          <img src="new-evolope.png" alt="Open envelope with a blank letter and rose" />
+          <div class="paper-card">Happyy 4 Month aniversaryy My Lovee</div>
+        </div>
+      </div>
+      <button class="anniversary-next" id="anniversaryNext" type="button">Next</button>
+    </div>
+  </section>
+
+  <div class="flower-transition" id="flowerTransition" aria-hidden="true">
+    <span class="transition-flower" style="--size: 56px; --petal: #d8274b; --start-x: -14vw; --start-y: -18vh; --end-x: -118vw; --end-y: -96vh; --delay: 0ms;"></span>
+    <span class="transition-flower" style="--size: 48px; --petal: #fff7fb; --start-x: 84vw; --start-y: -16vh; --end-x: 112vw; --end-y: -90vh; --delay: 55ms;"></span>
+    <span class="transition-flower" style="--size: 62px; --petal: #f5a7bf; --start-x: -22vw; --start-y: 78vh; --end-x: -116vw; --end-y: 92vh; --delay: 85ms;"></span>
+    <span class="transition-flower" style="--size: 52px; --petal: #cf1d40; --start-x: 96vw; --start-y: 74vh; --end-x: 116vw; --end-y: 92vh; --delay: 125ms;"></span>
+    <span class="transition-flower" style="--size: 44px; --petal: #fffafa; --start-x: 34vw; --start-y: -24vh; --end-x: 20vw; --end-y: -110vh; --delay: 170ms;"></span>
+    <span class="transition-flower" style="--size: 58px; --petal: #f28aa8; --start-x: -28vw; --start-y: 22vh; --end-x: -124vw; --end-y: 8vh; --delay: 210ms;"></span>
+    <span class="transition-flower" style="--size: 50px; --petal: #ffffff; --start-x: 100vw; --start-y: 26vh; --end-x: 126vw; --end-y: 12vh; --delay: 250ms;"></span>
+    <span class="transition-flower" style="--size: 64px; --petal: #d93458; --start-x: 20vw; --start-y: 92vh; --end-x: 16vw; --end-y: 116vh; --delay: 300ms;"></span>
+  </div>
+
+  <section class="pink-page" id="pinkPage" aria-label="Pink background page">
+    <div class="letter-page-content">
+      <h2 class="love-letter-heading">A Love Letter to the Most Beautiful Woman in the World</h2>
+
+      <article class="letter-sheet">
+        <p>Happy 4-Month Anniversary My Love ,</p>
+        <p>Tuntuu maa... I cant believe the life I'm living right noww... it almost feels like a dream more than real... u literally made my dream of being loved come truee... u have changed me soo muchh... ur love is soo gentle and kind that it made me a better personn... I cant forget the first day I met you in churchh... our first talkk... our first eye contactt... everythinggg is soo precious to meee... likeee, who would have thought that one dayy you would become the love of my lifee... God really had some crazy plans for uss, huhh? And now here we areee, 4 months later, and I'm still falling for you more and more every dayy .</p>
+        <p>U have become such an important part of my lifee maa... now I literally cant imagine a single day without talking to youu... ur smilee can make my whole day better in seconds... and the wayy u care for mee, love mee, and understand mee makes me feel like the luckiest guy everr... even the most normal moments become special when it's with youu...</p>
+      </article>
+
+      <article class="letter-sheet">
+        <p>These 4 months have given mee soo many memories that I'll keep foreverr... all those late-night talks, random conversations, sharing our dreams, teasing each other, and all those little moments that might seem normal to others but mean the world to mee... every single moment with you is preciouss...</p>
+        <p>Chintuu maa.... thank youu for being patient with mee... for understanding me even when I'm difficult... for staying with mee through everything... and for loving me the way you doo... ur love makes me want to become a better man every dayy... not because I have to, but because you inspire mee to be onee...</p>
+        <p>I know 4 months is not a huge numberr, but for mee these 4 months have been some of the happiest days of my lifee... butt i wanted my gurll too knoww thatt you will be lovedd the wayy youu alwayss deservedd andd youu are soo special to mee</p>
+        <p>Happy 4-month anniversary, my pretty girll ... thank you for coming into my life and making it soo much brighter... thank you for loving mee the way you doo... and all i wanted you to be happyy  I promise I'll keep loving you with all my heartt... I love you soo muchh chellameyy ❤️</p>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const shell = document.querySelector(".shell");
+    const setupPanel = document.getElementById("setupPanel");
+    const openSetup = document.getElementById("openSetup");
+    const saveCredentials = document.getElementById("saveCredentials");
+    const forgotPassword = document.getElementById("forgotPassword");
+    const signOut = document.getElementById("signOut");
+    const portal = document.getElementById("portal");
+    const message = document.getElementById("message");
+    const anniversaryPage = document.getElementById("anniversaryPage");
+    const togglePassword = document.getElementById("togglePassword");
+    const anniversaryNext = document.getElementById("anniversaryNext");
+    const flowerTransition = document.getElementById("flowerTransition");
+    const pinkPage = document.getElementById("pinkPage");
+
+    const defaultCredentials = {
+      username: "Huddy",
+      password: "eecstudents1$"
+    };
+
+    function getCredentials() {
+      const saved = localStorage.getItem("ciscoCourseCredentials");
+      if (!saved) {
+        return defaultCredentials;
+      }
+
+      const parsed = JSON.parse(saved);
+      const oldDefault = parsed.username === "admin" && parsed.password === "cisco123";
+      const previousDefault = parsed.username === "huonprabhu2008@gmail.com" && parsed.password === "hudsonnotcurd123$$$";
+      return oldDefault || previousDefault ? defaultCredentials : parsed;
+    }
+
+    function setMessage(text, type) {
+      message.textContent = text;
+      message.className = `notice ${type || ""}`;
+    }
+
+    openSetup.addEventListener("click", () => {
+      setupPanel.classList.toggle("open");
+      setMessage("Default login uses your saved email and password until you save different credentials.", "success");
+    });
+
+    saveCredentials.addEventListener("click", () => {
+      const username = document.getElementById("newUsername").value.trim();
+      const password = document.getElementById("newPassword").value;
+
+      if (!username || !password) {
+        setMessage("Please enter both a username and password before saving.", "error");
+        return;
+      }
+
+      localStorage.setItem("ciscoCourseCredentials", JSON.stringify({ username, password }));
+      document.getElementById("newUsername").value = "";
+      document.getElementById("newPassword").value = "";
+      setupPanel.classList.remove("open");
+      setMessage("Credentials saved. Only this username and password will be accepted in this browser.", "success");
+    });
+
+    forgotPassword.addEventListener("click", () => {
+      const credentials = getCredentials();
+      setMessage(`Password recovery: contact the course administrator. Current allowed username is "${credentials.username}".`, "success");
+    });
+
+    togglePassword.addEventListener("click", () => {
+      const passwordInput = document.getElementById("password");
+      const showing = passwordInput.type === "text";
+      passwordInput.type = showing ? "password" : "text";
+      togglePassword.textContent = showing ? "Show" : "Hide";
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const credentials = getCredentials();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (username === credentials.username && password === credentials.password) {
+        shell.style.display = "none";
+        setupPanel.classList.remove("open");
+        anniversaryPage.classList.add("active");
+      } else {
+        setMessage("Access denied. Please enter the approved username and password.", "error");
+      }
+    });
+
+    anniversaryNext.addEventListener("click", () => {
+      flowerTransition.classList.remove("active");
+      void flowerTransition.offsetWidth;
+      flowerTransition.classList.add("active");
+
+      window.setTimeout(() => {
+        anniversaryPage.classList.remove("active");
+        pinkPage.classList.add("active");
+      }, 850);
+
+      window.setTimeout(() => {
+        flowerTransition.classList.remove("active");
+      }, 1750);
+    });
+
+    signOut.addEventListener("click", () => {
+      portal.classList.remove("active");
+      shell.style.display = "grid";
+      loginForm.reset();
+      setMessage("You have signed out.", "success");
+    });
+  </script>
+</body>
+</html>
